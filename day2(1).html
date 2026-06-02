@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutureTech - Premium 3D Landing Page</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    background:linear-gradient(
+    -45deg,
+    #0f172a,
+    #1e293b,
+    #312e81,
+    #2563eb);
+    background-size:400% 400%;
+    animation:bgMove 15s infinite ease;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating 3D Shapes */
+
+.floating{
+    position:fixed;
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    z-index:-2;
+}
+
+.s1{
+    width:150px;
+    height:150px;
+    left:5%;
+    top:10%;
+    animation:float1 8s infinite ease-in-out;
+}
+
+.s2{
+    width:100px;
+    height:100px;
+    right:8%;
+    top:25%;
+    animation:float2 10s infinite ease-in-out;
+}
+
+.s3{
+    width:200px;
+    height:200px;
+    bottom:10%;
+    left:15%;
+    animation:float3 12s infinite ease-in-out;
+}
+
+.s4{
+    width:120px;
+    height:120px;
+    right:15%;
+    bottom:20%;
+    animation:float4 9s infinite ease-in-out;
+}
+
+@keyframes float1{
+    50%{
+        transform:
+        translateY(-40px)
+        rotate(15deg);
+    }
+}
+
+@keyframes float2{
+    50%{
+        transform:
+        translateY(50px)
+        rotate(-15deg);
+    }
+}
+
+@keyframes float3{
+    50%{
+        transform:
+        translateY(-30px)
+        rotate(20deg);
+    }
+}
+
+@keyframes float4{
+    50%{
+        transform:
+        translateY(40px)
+        rotate(-20deg);
+    }
+}
+
+/* Header */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.05);
+}
+
+.navbar{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    color:#38bdf8;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero span{
+    color:#38bdf8;
+}
+
+.hero p{
+    color:#cbd5e1;
+    margin-bottom:30px;
+    font-size:1.2rem;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:50px;
+    color:white;
+    background:linear-gradient(
+    45deg,
+    #3b82f6,
+    #9333ea);
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* Sections */
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:60px;
+}
+
+/* Cards */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    transition:.5s;
+    transform-style:preserve-3d;
+}
+
+.card:hover{
+    transform:
+    rotateX(10deg)
+    rotateY(10deg)
+    translateY(-15px);
+}
+
+.card i{
+    font-size:55px;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+/* Projects */
+
+.project-img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+/* Contact */
+
+form{
+    max-width:700px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+    color:white;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#cbd5e1;
+}
+
+/* Footer */
+
+footer{
+    padding:40px;
+    text-align:center;
+    background:rgba(255,255,255,.05);
+}
+
+.social{
+    margin:20px 0;
+}
+
+.social i{
+    font-size:28px;
+    margin:0 10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.social i:hover{
+    color:#38bdf8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="floating s1"></div>
+<div class="floating s2"></div>
+<div class="floating s3"></div>
+<div class="floating s4"></div>
+
+<header>
+<nav class="navbar">
+
+<div class="logo">
+<i class="fa-solid fa-rocket"></i> FutureTech
+</div>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Build The Future With
+<span>3D Web Design</span>
+</h1>
+
+<p>
+Modern landing page with glassmorphism,
+3D hover effects and animated background.
+</p>
+
+<a href="#contact" class="btn">
+Get Started
+</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">About Us</h2>
+
+<div class="card">
+<h3>Who We Are</h3>
+<p>
+We create beautiful websites,
+responsive web applications and
+modern digital experiences.
+</p>
+</div>
+
+</section>
+
+<section id="services">
+
+<h2 class="section-title">Our Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fa-solid fa-code"></i>
+<h3>Web Development</h3>
+<p>Responsive and modern websites.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-cube"></i>
+<h3>3D Design</h3>
+<p>Interactive modern UI experiences.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-chart-line"></i>
+<h3>SEO Marketing</h3>
+<p>Grow your online visibility.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="Gallery">
+
+<h2 class="section-title">Gallery</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://picsum.photos/400/250?1" class="project-img">
+<h3>E-Commerce</h3>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/250?2" class="project-img">
+<h3>Portfolio</h3>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/250?3" class="project-img">
+<h3>Business Website</h3>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button class="btn">
+Send Message
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<h2>FutureTech</h2>
+
+<div class="social">
+<i class="fab fa-facebook"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-linkedin"></i>
+<i class="fab fa-github"></i>
+</div>
+
+<p>© 2026 FutureTech. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
